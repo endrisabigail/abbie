@@ -100,7 +100,7 @@
   margin: 1.8rem 0 0.6rem;
 }
 
-.md > div:first-child > :first-child {
+.md>div:first-child> :first-child {
   margin-top: 0;
 }
 
@@ -310,4 +310,10 @@
   height: 560px;
   max-height: none;
   width: auto;
+}
+
+.md-moods-loading {
+  height: 420px;
+  border-radius: var(--radius);
+  background: var(--panel);
 }

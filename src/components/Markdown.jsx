@@ -1,9 +1,11 @@
-import { useMemo } from "react";
+import { Suspense, lazy, useMemo } from "react";
 import { Marked } from "marked";
 import LazyCritter from "./critters/LazyCritter.jsx";
 import { asset } from "../data/site.js";
 import { mediaUrl } from "../data/media.js";
 import { Screens } from "./MediaGallery.jsx";
+
+const KodaMoods = lazy(() => import("./koda/KodaMoods.jsx"));
 
 const resolve = (src) => {
   if (/^(https?:)?\/\//.test(src) || src.startsWith("data:")) return src;
@@ -49,7 +51,7 @@ function parseProps(text) {
   return props;
 }
 
-const EMBED = /```(critter|video|gallery)(?:[ \t]+(\w+))?\r?\n([\s\S]*?)```/g;
+const EMBED = /```(critter|video|gallery|moods)(?:[ \t]+(\w+))?\r?\n([\s\S]*?)```/g;
 
 function split(body) {
   const parts = [];
@@ -98,6 +100,17 @@ function GalleryEmbed({ lines, layout }) {
   );
 }
 
+function MoodsEmbed({ props }) {
+  return (
+    <figure className="md-embed">
+      <Suspense fallback={<div className="md-moods-loading" />}>
+        <KodaMoods initialAnimal={props.animal || "bear"} />
+      </Suspense>
+      {props.caption && <figcaption>{props.caption}</figcaption>}
+    </figure>
+  );
+}
+
 function VideoEmbed({ props }) {
   const src = resolve(props.src || "");
   if (!src) return null;
@@ -115,6 +128,7 @@ export default function Markdown({ body }) {
     <div className="md">
       {parts.map((p, i) => {
         if (p.type === "critter") return <CritterEmbed key={i} props={p.props} />;
+        if (p.type === "moods") return <MoodsEmbed key={i} props={p.props} />;
         if (p.type === "video") return <VideoEmbed key={i} props={p.props} />;
         if (p.type === "gallery") return <GalleryEmbed key={i} lines={p.lines} layout={p.layout} />;
         return <div key={i} dangerouslySetInnerHTML={{ __html: md.parse(p.text) }} />;
