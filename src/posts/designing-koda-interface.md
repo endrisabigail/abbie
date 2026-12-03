@@ -5,6 +5,7 @@ project: Koda
 cover: 📘
 color: #f3e7c9
 image: img/critters/koda-frog.webp
+thumb: img/process/koda-interface.webp
 tags: [UI/UX, Wireframes, React]
 summary: From rough wireframes to the baby passport, mood reactions, and the screen between habitats.
 ---

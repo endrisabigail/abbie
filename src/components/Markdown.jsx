@@ -104,7 +104,7 @@ function MoodsEmbed({ props }) {
   return (
     <figure className="md-embed">
       <Suspense fallback={<div className="md-moods-loading" />}>
-        <KodaMoods initialAnimal={props.animal || "bear"} />
+        <KodaMoods initialAnimal={props.animal || "bear"} only={props.moods ? props.moods.split(",").map((m) => m.trim()) : undefined} />
       </Suspense>
       {props.caption && <figcaption>{props.caption}</figcaption>}
     </figure>

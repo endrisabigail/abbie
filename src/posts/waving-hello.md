@@ -5,6 +5,7 @@ project: This Portfolio
 cover: 👋
 color: #3ee6d4
 image: img/me.webp
+thumb: img/process/portfolio.webp
 tags: [Nomad Sculpt, React Three Fiber, Animation]
 summary: How the 3D model on my homepage waves, smiles, and moves without a skeleton.
 ---

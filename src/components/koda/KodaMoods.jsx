@@ -122,9 +122,10 @@ function useInView(ref) {
   return inView;
 }
 
-export default function KodaMoods({ tint = "#b9e86a", initialAnimal = "bear" }) {
+export default function KodaMoods({ tint = "#b9e86a", initialAnimal = "bear", only }) {
+  const moods = only?.length ? MOODS.filter(([m]) => only.includes(m)) : MOODS;
   const [animal, setAnimal] = useState(ANIMALS.includes(initialAnimal) ? initialAnimal : "bear");
-  const [mood, setMood] = useState("happy");
+  const [mood, setMood] = useState(moods[0][0]);
   const holder = useRef(null);
   const inView = useInView(holder);
   const Comp = getComp(animal, mood);
@@ -173,7 +174,7 @@ export default function KodaMoods({ tint = "#b9e86a", initialAnimal = "bear" }) 
         ))}
       </div>
       <div className="km-row moods" aria-label="Mood">
-        {MOODS.map(([m, label]) => (
+        {moods.map(([m, label]) => (
           <button key={m} className={`km-chip ${m === mood ? "on" : ""}`} aria-pressed={m === mood} onClick={() => setMood(m)}>
             {label}
           </button>

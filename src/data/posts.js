@@ -32,6 +32,7 @@ function parse(raw, path) {
     cover: meta.cover || "📝",
     color: meta.color || "#c6f24e",
     image: meta.image ? asset(meta.image) : "",
+    thumb: meta.thumb ? asset(meta.thumb) : "",
     summary: meta.summary || "",
     draft: meta.draft === "true",
     readTime: Math.max(1, Math.round(words / 220)),

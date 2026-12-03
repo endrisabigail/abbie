@@ -5,6 +5,7 @@ project: Koda
 cover: 🏡
 color: #ffd28a
 image: img/critters/koda-fox.webp
+thumb: img/process/koda-habitats.webp
 tags: [React Three Fiber, Three.js, React]
 summary: The camera setup, model grounding, and placement techniques behind Koda's 3D habitat scenes.
 ---

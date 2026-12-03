@@ -50,3 +50,57 @@
 .workshop-grid > div {
   display: flex;
 }
+
+.workshop-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.workshop-banner .section-title em {
+  background: linear-gradient(90deg, #b9e86a, #3ee6d4, #ffb38a, #ffd28a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.habitat-strip {
+  margin-top: 2.6rem;
+  padding: 18px 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.habitat-track {
+  display: flex;
+  width: max-content;
+  animation: habitat-scroll 70s linear infinite;
+}
+
+.habitat-strip:hover .habitat-track {
+  animation-play-state: paused;
+}
+
+.habitat-track img {
+  width: 150px;
+  height: 204px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+  margin-right: 1.1rem;
+  transform: rotate(var(--r));
+  transition: transform 0.3s var(--ease-pop);
+}
+
+.habitat-track img:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+
+@keyframes habitat-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habitat-track { animation: none; }
+}

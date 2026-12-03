@@ -2,7 +2,36 @@ import { useMemo, useState } from "react";
 import PostCard from "../components/PostCard.jsx";
 import useReveal from "../components/useReveal.js";
 import { posts } from "../data/posts.js";
+import { asset } from "../data/site.js";
 import "./Workshop.css";
+
+const TILES = [
+  ["01-bear-habitat", "Koda bear habitat"],
+  ["03-sunset-orchard", "Hearth sunset orchard"],
+  ["02-frog-habitat", "Koda frog habitat"],
+  ["08-coral-reef", "Hearth coral reef"],
+  ["06-fox-habitat", "Koda fox habitat"],
+  ["10-bunny-habitat-night", "Koda bunny habitat at night"],
+  ["05-glowwood", "Hearth glowwood"],
+  ["03-bunny-habitat", "Koda bunny habitat"],
+  ["05-koala-habitat", "Koda koala habitat"],
+  ["09-lily-pond", "Hearth lily pond"],
+  ["08-fox-habitat-night", "Koda fox habitat at night"],
+  ["04-panda-habitat", "Koda panda habitat"],
+];
+
+function HabitatStrip() {
+  const row = [...TILES, ...TILES];
+  return (
+    <div className="habitat-strip" aria-hidden="true">
+      <div className="habitat-track">
+        {row.map(([f], i) => (
+          <img key={i} src={asset(`img/process/tile-${f}.webp`)} alt="" loading="lazy" style={{ "--r": `${i % 2 ? 2.5 : -2.5}deg` }} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Workshop() {
   useReveal();
@@ -27,6 +56,7 @@ export default function Workshop() {
             ))}
           </div>
         </div>
+        <HabitatStrip />
       </header>
       <div className="wrap">
         <div className="post-grid workshop-grid">

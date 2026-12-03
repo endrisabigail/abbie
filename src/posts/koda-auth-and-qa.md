@@ -5,6 +5,7 @@ project: Koda
 cover: 🔐
 color: #b9e86a
 image: img/critters/koda-bear.webp
+thumb: img/process/koda-auth.webp
 tags: [JWT, Node.js, Express, QA Testing]
 summary: How I built JWT authentication for Koda, and how we tested the app before release.
 ---

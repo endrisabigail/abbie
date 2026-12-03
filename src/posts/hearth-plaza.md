@@ -5,6 +5,7 @@ project: Hearth
 cover: 🐌
 color: #ffb38a
 image: img/critters/hearth-snail.webp
+thumb: img/process/hearth.webp
 tags: [MERN, Socket.IO, Three.js, Firebase, AI]
 summary: Characters, themed plazas, quests, real-time multiplayer, and an AI companion that helps you get started.
 ---

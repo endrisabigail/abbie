@@ -5,18 +5,32 @@ project: Koda
 cover: 🐻
 color: #b9e86a
 image: img/critters/koda-bear.webp
+thumb: img/process/koda-animation.webp
 tags: [React Three Fiber, Three.js, Animation, Logic]
 summary: The logic behind Koda's animated characters, from picking a mood out of a child's logs to building a rig and moving it every frame.
 ---
 
 Every child in Koda is paired with an animal character: a frog, bunny, koala, fox, panda, or bear. The character reacts to what caregivers log. A feeding, a nap, a diaper change, or a missed schedule changes how it acts. All of that movement is written in code with React Three Fiber. Nothing is keyframed in Blender.
 
-This post walks through the logic in the order it runs: deciding which mood to show, turning a plain model into something that can move, and then moving it.
-
 ```moods
 animal: bear
+moods: energetic, quiet, angry, crying, feeding, sleepy, playtime, diaper
 caption: Pick an animal and a mood to see each animation running live
 ```
+
+## The simple version
+
+I first started with the wireframes, where I sketched out the structure of the habitats and characters.
+
+![Koda wireframe flow](media/koda/screens/18-wireframe-flow.webp#wide)
+
+Then I 3D sculpted the characters and habitat elements in Blender and Nomad Sculpt, and exported them as GLB files so I could load them into our app using React Three Fiber, which is basically React on top of Three.js, the JavaScript 3D library.
+
+![Sculpting the frog in Nomad](media/koda/sculpts/01-frog-sculpt.mp4)
+
+The animation is all coded using **procedural animation**. My code scans the GLB file and breaks the sculpture into parts based on their color and position. For example, the eyes are the dark pieces on the front of the face, off to each side, while the dark piece in the center is the nose. Once it finds a part, it gives it a pivot point so it moves naturally, then animates it in a loop that runs every frame, which makes the motion smooth.
+
+That's the simple version of how it works. The rest of this post walks through the logic in the order it runs: deciding which mood to show, turning a plain model into something that can move, and then moving it.
 
 ## 1. Deciding which mood to show
 
@@ -162,12 +176,6 @@ function HappyBearRig({ rig }) {
 ```
 
 That is how six animals and 13 moods fit into one system instead of 78 separate animations.
-
-## The models behind it
-
-The characters started as Procreate sketches. I sculpted them in Nomad Sculpt on my iPad, from simple shapes for the head, body, ears, and paws, and cleaned them up and exported them from Blender. Keeping the parts as separate shapes is what made the code-built rig possible.
-
-![Sculpting the frog in Nomad](media/koda/sculpts/01-frog-sculpt.mp4)
 
 ## What I'd change
 
