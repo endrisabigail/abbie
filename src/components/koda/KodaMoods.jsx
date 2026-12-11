@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import "./KodaMoods.css";
 
-const ANIMALS = ["bear", "frog", "bunny", "koala", "fox", "panda"];
+const ANIMALS = ["bear", "frog", "panda"];
 const MOODS = [
   ["happy", "Happy"],
   ["energetic", "Energetic"],
@@ -13,7 +13,6 @@ const MOODS = [
   ["hungry", "Hungry"],
   ["feeding", "Feeding"],
   ["sleepy", "Sleepy"],
-  ["sleeping", "Sleeping"],
   ["woke", "Waking up"],
   ["playtime", "Playtime"],
   ["diaper", "Diaper change"],
