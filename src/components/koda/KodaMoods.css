@@ -8,14 +8,41 @@
   position: relative;
   height: 440px;
   border-radius: var(--radius);
-  background:
-    radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.5), transparent 55%),
-    var(--km-tint);
+  background: #1d2a22;
   overflow: hidden;
+  isolation: isolate;
+}
+
+.km-bg {
+  position: absolute;
+  inset: -20px;
+  z-index: -1;
+  background-size: cover;
+  background-position: center 60%;
+  filter: blur(5px) saturate(1.15);
+  transform: scale(1.04);
+  transition: background-image 0.4s ease;
+}
+
+.km-canvas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 45% 30% at 50% 82%, rgba(255, 255, 255, 0.35), transparent 70%),
+    radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+}
+
+.km-canvas canvas {
+  position: relative;
+  z-index: 1;
 }
 
 .km-label {
   position: absolute;
+  z-index: 2;
   top: 14px;
   left: 14px;
   font-family: var(--font-pixel);

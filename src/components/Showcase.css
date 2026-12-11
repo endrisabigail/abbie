@@ -174,3 +174,59 @@
 @media (prefers-reduced-motion: reduce) {
   .phone.front, .phone.back { animation: none; }
 }
+
+.sc-snap {
+  position: absolute;
+  left: 5%;
+  bottom: 7%;
+  z-index: 3;
+  width: 34%;
+  max-width: 200px;
+  margin: 0;
+  padding: 7px 7px 0;
+  background: #fbf8f1;
+  border-radius: 3px;
+  box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.55);
+  transform: rotate(-6deg);
+  transition: transform 0.3s var(--ease-pop);
+}
+
+.sc-snap::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 46px;
+  height: 16px;
+  background: rgba(62, 230, 212, 0.85);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.sc-snap:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+
+.sc-snap img {
+  position: static;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  opacity: 1;
+}
+
+.sc-snap figcaption {
+  padding: 0.3rem 0 0.45rem;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1;
+  color: #2b2b2b;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .sc-snap {
+    width: 38%;
+    left: 3%;
+  }
+}

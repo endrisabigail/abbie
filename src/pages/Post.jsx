@@ -21,17 +21,27 @@ export default function Post() {
     <article className="post">
       <header className="post-head" style={{ "--post-color": post.color }}>
         <div className="wrap post-head-inner">
-          <Link to="/process" className="back pixel">◂ Process</Link>
-          {post.image ? <img className="post-hero-img" src={post.image} alt="" /> : <span className="post-cover" aria-hidden="true">{post.cover}</span>}
-          <p className="post-meta pixel">
-            {formatDate(post.date)} · {post.readTime} min read
-            {post.project && <> · {post.project}</>}
-          </p>
-          <h1 className="post-title">{post.title}</h1>
-          {post.summary && <p className="post-summary">{post.summary}</p>}
-          <div className="chips post-tags">
-            {post.tags.map((t) => <span className="chip" key={t}>{t}</span>)}
+          <div className="post-head-text">
+            <Link to="/process" className="back pixel">◂ Process</Link>
+            <p className="post-meta pixel">
+              {formatDate(post.date)} · {post.readTime} min read
+              {post.project && <> · {post.project}</>}
+            </p>
+            <h1 className="post-title">{post.title}</h1>
+            {post.summary && <p className="post-summary">{post.summary}</p>}
+            <div className="chips post-tags">
+              {post.tags.map((t) => <span className="chip" key={t}>{t}</span>)}
+            </div>
           </div>
+          {post.thumb ? (
+            <div className="post-head-art">
+              <img src={post.thumb} alt="" />
+            </div>
+          ) : post.image ? (
+            <img className="post-hero-img" src={post.image} alt="" />
+          ) : (
+            <span className="post-cover" aria-hidden="true">{post.cover}</span>
+          )}
         </div>
       </header>
 

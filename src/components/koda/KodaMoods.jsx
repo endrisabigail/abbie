@@ -134,6 +134,7 @@ export default function KodaMoods({ tint = "#b9e86a", initialAnimal = "bear", on
   return (
     <div className="km" style={{ "--km-tint": tint }}>
       <div className="km-canvas" ref={holder}>
+        <div className="km-bg" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}img/habitats/${animal}.webp)` }} aria-hidden="true" />
         <Boundary key={`${animal}-${mood}`}>
           <Canvas
             frameloop={inView ? "always" : "never"}

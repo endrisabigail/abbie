@@ -5,7 +5,7 @@ import { BrowserShowcase, PhoneShowcase } from "../components/Showcase.jsx";
 import Polaroids from "../components/Polaroids.jsx";
 import Sparkle from "../components/Sparkle.jsx";
 import useReveal from "../components/useReveal.js";
-import { marquee, me } from "../data/site.js";
+import { asset, marquee, me } from "../data/site.js";
 import { projects } from "../data/projects.js";
 import { caam, capstone, education, internship } from "../data/experience.js";
 import "./Home.css";
@@ -197,6 +197,7 @@ function Academic() {
             alt="Koda app screens showing animal habitats"
             front={["koda/screens/01-bear-habitat.webp", "koda/screens/02-frog-habitat.webp", "koda/screens/03-bunny-habitat.webp", "koda/screens/04-panda-habitat.webp", "koda/screens/05-koala-habitat.webp", "koda/screens/06-fox-habitat.webp"]}
             back={["koda/screens/09-frog-habitat-night.webp", "koda/screens/10-bunny-habitat-night.webp", "koda/screens/11-panda-habitat-night.webp", "koda/screens/12-koala-habitat-night.webp", "koda/screens/08-fox-habitat-night.webp"]}
+            photo={{ src: asset("img/team/koda-poster-thumb.webp"), caption: "Capstone showcase" }}
             labels={["Bear habitat", "Frog habitat", "Bunny habitat", "Panda habitat", "Koala habitat", "Fox habitat"]}
           />
         </div>

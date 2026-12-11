@@ -7,10 +7,12 @@ color: #b9e86a
 image: img/critters/koda-bear.webp
 thumb: img/process/koda-animation.webp
 tags: [React Three Fiber, Three.js, Animation, Logic]
-summary: The logic behind Koda's animated characters, from picking a mood out of a child's logs to building a rig and moving it every frame.
+summary: How Koda picks a mood from a child's logs, turns a sculpt into something that can move, and animates it every frame.
 ---
 
-Every child in Koda is paired with an animal character: a frog, bunny, koala, fox, panda, or bear. The character reacts to what caregivers log. A feeding, a nap, a diaper change, or a missed schedule changes how it acts. All of that movement is written in code with React Three Fiber. Nothing is keyframed in Blender.
+Every child in Koda has an animal buddy: a frog, bunny, koala, fox, panda, or bear. The buddy reacts to what caregivers log. A feeding, a nap, or a missed schedule changes how it acts.
+
+All of that movement is written in code. Nothing is keyframed by hand.
 
 ```moods
 animal: bear
@@ -20,25 +22,28 @@ caption: Pick an animal and a mood to see each animation running live
 
 ## The simple version
 
-I first started with the wireframes, where I sketched out the structure of the habitats and characters.
+I sculpted the characters in Nomad Sculpt and Blender. Then I exported them as GLB files, a common 3D file format.
 
-![Koda wireframe flow](media/koda/screens/18-wireframe-flow.webp#wide)
-
-Then I 3D sculpted the characters and habitat elements in Blender and Nomad Sculpt, and exported them as GLB files so I could load them into our app using React Three Fiber, which is basically React on top of Three.js, the JavaScript 3D library.
+The app loads those files with React Three Fiber. It's basically React on top of Three.js, the JavaScript 3D library.
 
 ![Sculpting the frog in Nomad](media/koda/sculpts/01-frog-sculpt.mp4)
 
-The animation is all coded using **procedural animation**. My code scans the GLB file and breaks the sculpture into parts based on their color and position. For example, the eyes are the dark pieces on the front of the face, off to each side, while the dark piece in the center is the nose. Once it finds a part, it gives it a pivot point so it moves naturally, then animates it in a loop that runs every frame, which makes the motion smooth.
+The animation uses **procedural animation**. That means the motion is calculated by code while the app runs, instead of being recorded ahead of time.
 
-That's the simple version of how it works. The rest of this post walks through the logic in the order it runs: deciding which mood to show, turning a plain model into something that can move, and then moving it.
+My code scans each GLB file and breaks the sculpture into parts by color and position. For example, the eyes are the dark pieces on the front of the face, off to each side. The dark piece in the center is the nose.
 
-## 1. Deciding which mood to show
+Once the code finds a part, it gives it a pivot point so it moves naturally. Then it animates the part in a loop that runs every frame. That keeps the motion smooth.
 
-Before anything animates, the app has to decide what the character is feeling. It loads the child's logs and schedules, turns each one into an **event** with a time and a mood, and shows the most recent one.
+The rest of this post goes deeper, in the order the code runs.
 
-- **Activity logs** map straight to a mood. A feeding log becomes `feeding`, a diaper change becomes `diaper`, and a mood log is matched by its text, so "mad" becomes `angry` and "upset" becomes `crying`.
-- **Sleep logs** depend on whether the sleep has ended. An open sleep shows `sleeping`. A finished one shows `woke`, using the logged sleep quality to pick a well-rested, drowsy, or groggy version.
-- **Missed schedules** create moods too. If a scheduled activity wasn't logged within a 30-minute grace period, the character reacts to what was skipped.
+## 1. Picking a mood
+
+Before anything moves, the app decides how the buddy feels. It loads the child's logs and schedules. Each one becomes an **event** with a time and a mood.
+
+- **Activity logs** map straight to a mood. A feeding log becomes `feeding`. A diaper change becomes `diaper`.
+- **Mood logs** are matched by their text. "Mad" becomes `angry` and "upset" becomes `crying`.
+- **Sleep logs** show `sleeping` while the sleep is still going. Once it ends, the buddy wakes up rested or groggy, based on the logged sleep quality.
+- **Missed schedules** count too. If a scheduled activity isn't logged within 30 minutes, the buddy reacts to what was skipped.
 
 ```js
 const MISSED_TO_MOOD = {
@@ -49,7 +54,7 @@ const MISSED_TO_MOOD = {
 };
 ```
 
-Once every log and missed schedule has become an event, the newest one wins. Events older than 24 hours are dropped, and if nothing is left the character falls back to a calm default.
+The newest event wins. Events older than 24 hours are dropped. If nothing is left, the buddy falls back to a calm default.
 
 ```js
 const fresh = events.filter((e) => now - e.at <= MOOD_LIFETIME_MS);
@@ -57,20 +62,22 @@ fresh.sort((a, b) => b.at - a.at);
 return fresh[0] || { mood: "content" };
 ```
 
-This check runs again every minute, right after a caregiver saves a log, and after offline entries finish syncing, so the character changes as soon as something new happens. Each animal and mood pair is its own file that loads only when needed, so the app never downloads all 78 animations at once.
+The app checks again every minute and right after a caregiver saves a log. Each animation lives in its own file and only loads when it's needed.
 
-## 2. Turning a model into a rig
+## 2. Building a rig
 
-The models come out of Nomad Sculpt as a pile of separate meshes, one each for the head, ears, eyes, sleeves, hands, and feet, with no skeleton. Instead of rigging them by hand, the code builds a simple rig every time a model loads.
+In animation, a **rig** is the hidden "skeleton" that controls how a model moves. It decides which parts move together and where each part bends. For example, the ears turn from where they attach to the head, not from their tips.
 
-First it scales the model to a shared height, so every animal works with the same numbers. Then it identifies each part from its **position and color**:
+Normally you build a rig by hand in a 3D program. My sculpts come out of Nomad as separate pieces with no skeleton. So instead, my code builds a simple rig every time a model loads.
 
-- Anything above the neck line belongs to the head
-- Small dark shapes on the front of the face are the eyes and nose
-- Brown shapes near the sides at chest height are the hands
-- Shapes near the floor are the feet
+First, it scales every model to the same height. That way the same numbers work for every animal. Then it sorts the pieces by **position and color**:
 
-Each group of parts is then moved into a **pivot**, an empty group placed where the joint would be: the neck, the base of each ear, the shoulders, and the hips.
+- Pieces above the neck belong to the head
+- Small dark pieces on the face are the eyes and nose
+- Brown pieces at the sides of the chest are the hands
+- Pieces near the floor are the feet
+
+Each group then goes into a **pivot**. A pivot is an empty point placed where a joint would be, like the neck, the shoulders, or the base of each ear. When the pivot rotates, everything attached to it rotates with it.
 
 ```js
 const pivot = (parent, point) => {
@@ -85,11 +92,11 @@ const head = pivot(rig, neckPoint);
 headParts.forEach((p) => head.attach(p.mesh));
 ```
 
-`attach()` keeps each mesh exactly where it was while re-parenting it to the pivot, so the character looks unchanged until something rotates. From then on, rotating `head` turns the whole head from the neck, and rotating `earLeft` flops the ear from its base.
+`attach()` moves each piece onto the pivot without changing where it sits on screen. After that, turning `head` turns the whole head from the neck.
 
 ## 3. Each mood is a timeline
 
-Most moods are short scenes that loop: nod off, jolt awake, yawn, repeat. To make those easy to write, every mood turns the clock into a value from 0 to 1 that repeats each cycle, then describes what happens at each point along it.
+Most moods are short scenes that repeat. To write them, I turn the clock into a number that goes from 0 to 1 and then starts over. Each mood describes what happens at each point along that loop.
 
 Two small helpers do most of the work:
 
@@ -102,7 +109,10 @@ const pulse = (a, b, x) =>
   x > a && x < b ? Math.sin(((x - a) / (b - a)) * Math.PI) : 0;
 ```
 
-`smooth` eases from 0 to 1 between two points, which is good for slow changes like drooping. `pulse` rises and falls once between two points, which is good for quick actions like a jolt. The sleepy mood is built entirely from these:
+- `smooth` eases from 0 to 1 between two points. It's good for slow changes, like eyelids drooping.
+- `pulse` goes up and back down once between two points. It's good for quick actions, like a jolt.
+
+The sleepy mood is built from just these two:
 
 ```js
 function sleepyState(t) {
@@ -115,31 +125,60 @@ function sleepyState(t) {
 }
 ```
 
-Read as a timeline, that is: for the first half of the cycle the head slowly nods forward, at 55% it snaps back up with a small jolt, then a yawn opens and closes, and the loop starts over. Each part of the body reads from the same state, so the head, eyes, ears, mouth, and arms all stay in sync.
+Here's that timeline in plain words:
+
+1. For the first half of the loop, the head slowly nods forward.
+2. At 55%, it snaps back up with a small jolt.
+3. Then a yawn opens and closes.
+4. The loop starts over.
+
+The head, eyes, ears, mouth, and arms all read from the same values. That keeps every part in sync.
 
 ## 4. Turning numbers into motion
 
-Each mood has a `useFrame` hook that runs about 60 times a second. It reads the current state and applies it to the rig. The happy mood is a little dance on a beat:
+Each mood has a `useFrame` hook. It runs about 60 times a second. Each time, it reads the current values and moves the rig.
+
+The energetic mood is a good example. Its timeline has three parts: jumping jacks, a spin, and a big leap.
+
+```js
+function energyState(t) {
+  const u = (t % CYCLE) / CYCLE;
+  const jackPhase = u < JACKS_END ? Math.sin((u / JACKS_END) * Math.PI * 8) : 0;
+  return {
+    u,
+    jack: u < JACKS_END ? Math.abs(jackPhase) : 0,
+    spin: smooth(JACKS_END, SPIN_END, u),
+    leap: pulse(SPIN_END, 0.96, u),
+    landing: pulse(0.94, 1, u),
+  };
+}
+```
+
+Then `useFrame` turns those values into movement:
 
 ```js
 useFrame((state) => {
-  const beat = state.clock.elapsedTime / BEAT;
-  const step = Math.sin(beat * Math.PI);
-  const bounce = Math.abs(step);
+  const t = state.clock.elapsedTime;
+  const s = energyState(t);
+  const vibrate = Math.sin(t * 40) * 0.006;
 
-  body.position.y = bounce * 0.09;
-  body.scale.y = 1 - (1 - bounce) * 0.05;
-  rig.earLeft.rotation.z = 0.05 + bounce * 0.2;
-  rig.legLeft.rotation.x = -Math.max(0, step) * 0.35;
-  rig.legRight.rotation.x = -Math.max(0, -step) * 0.35;
+  body.position.set(vibrate, s.jack * 0.1 + s.leap * 0.32, 0);
+  const squash = s.landing * 0.08;
+  body.scale.set(1 + squash, 1 - squash * 1.2 + s.leap * 0.05, 1 + squash);
+  body.rotation.y = s.spin * Math.PI * 2;
 });
 ```
 
-`step` swings between -1 and 1, so its positive half lifts one leg and its negative half lifts the other. `bounce` is the same wave flipped positive, so the body hops twice per cycle, once for each step. When the bounce is low the body squashes slightly, as if landing. Small amounts of squash and stretch make the characters feel soft instead of stiff.
+- `jack` bounces up and down quickly for the first half, so the buddy hops.
+- `spin` goes from 0 to 1, which turns the body one full circle.
+- `leap` lifts the body high, then `landing` squashes it wide for a moment, like it just hit the ground.
+- `vibrate` adds a tiny fast shake the whole time, so it looks too excited to stand still.
 
-## 5. Pointing the arms at things
+That small squash and stretch makes the characters feel soft instead of stiff.
 
-For arms, I wanted to say where a hand should go instead of guessing rotation angles. The rig remembers each arm's resting direction. A helper finds the rotation from that direction to a target, then blends part or all of the way there.
+## 5. Pointing the arms
+
+For arms, I wanted to say where a hand should go instead of guessing angles. The rig remembers which way each arm points at rest. A helper turns the arm from that direction toward a target.
 
 ```js
 export function aimArm(arm, shoulder, rest, target, amount) {
@@ -149,21 +188,22 @@ export function aimArm(arm, shoulder, rest, target, amount) {
 }
 ```
 
-Using the blend amount as an animation value is what makes this flexible. In the sleepy mood the amount is the `yawn` value, so the arms rise into a stretch exactly as the yawn opens and drop as it closes. When hungry, the targets circle the belly. When crying, the targets follow the eyes, so the paws stay on the face even while the head moves.
+The `amount` controls how far the arm goes, from 0 (resting) to 1 (all the way). Because it's just a number, it can come straight from the timeline:
 
-## 6. Faces, props, and effects
+- **Sleepy:** the amount follows the yawn, so the arms stretch up as the yawn opens.
+- **Crying:** the targets follow the eyes, so the paws stay on the face even when the head moves.
 
-Some parts need to follow the head wherever it goes. A helper converts a point stored relative to the neck, like the nose or the top of the head, into its current position after the head has moved. Effects use it to stay attached to the face.
+## 6. Faces and effects
 
-- **Eyes** change shape by scaling the eye pivots. Happy eyes flatten into curves, and sleepy eyes droop closed as `nod` rises.
-- **The mouth** is a small sphere added in code that stretches open and closed.
-- **Hearts, notes, sparkles, and Zs** are drawn on a canvas the first time they're needed, saved for reuse, and float up as sprites. Each one has a lifetime from 0 to 1 that controls its height and fades it in and out.
-
-The sleeping mood puts it all together. A breathing cycle drives everything: the body rises and falls, and a bubble grows from the nose on each inhale. A counter tracks which breath it's on, and every third breath the bubble pops into a small splash. The nightcap is built in code from a cone, a torus, and a sphere, and it sits on the head pivot so it moves with the head.
+- **Eyes** change shape by squashing the eye pivots. Sleepy eyes droop closed as the head nods.
+- **The mouth** is a small sphere added in code. It stretches to open and close.
+- **Effects** like hearts, stars, lightning bolts, and Zs are drawn in code the first time they're needed. They float up and fade out over a short lifetime.
 
 ## 7. One set of moods for six animals
 
-Each animal has its own rig file, because a bunny's ears and a frog's eyes sit in different places than a bear's. But every rig returns the same set of parts (`head`, `earLeft`, `armRight`, `legLeft`, and so on), so a mood never needs to know which animal it's moving. An animal only adds a small tweak when needed, like the bear's eye shape when happy:
+Each animal has its own rig file, because a bunny's ears sit in a different place than a bear's. But every rig gives back the same named parts, like `head`, `earLeft`, and `armRight`. So a mood never needs to know which animal it's moving.
+
+If an animal needs something special, it adds a small tweak on top. For example, the bear squashes its eyes into happy curves:
 
 ```js
 function HappyBearRig({ rig }) {
@@ -175,8 +215,10 @@ function HappyBearRig({ rig }) {
 }
 ```
 
-That is how six animals and 13 moods fit into one system instead of 78 separate animations.
+That's how six animals share one set of moods, instead of each mood being animated six separate times.
 
 ## What I'd change
 
-Finding parts by color and position works, but it's fragile: a small change to a sculpt can move a part outside the range the code expects. Next time I would give every part a consistent name before exporting, so each rig could look up `ear_left` directly instead of searching for it.
+Finding parts by color and position works, but it's fragile. A small change to a sculpt can move a part outside where the code expects it.
+
+Next time, I'd name every part before exporting. Then each rig could look up `ear_left` directly instead of searching for it.

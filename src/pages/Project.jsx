@@ -130,15 +130,15 @@ export default function Project() {
           <h3 className="sub pixel">Showcase &amp; team</h3>
           <div className="team-layout">
             {p.showcase && (
-              <figure className="polaroid feature">
+              <figure className="snap feature">
                 <img src={asset(p.showcase.src)} alt={p.showcase.caption} loading="lazy" />
                 <figcaption>{p.showcase.caption}</figcaption>
               </figure>
             )}
             {p.team?.length > 0 && (
-              <div className="polaroid-stack">
+              <div className="snap-stack">
                 {p.team.map((t) => (
-                  <figure key={t.src} className="polaroid" tabIndex={0}>
+                  <figure key={t.src} className="snap" tabIndex={0}>
                     <img src={asset(t.src)} alt={t.caption} loading="lazy" />
                     <figcaption>{t.caption}</figcaption>
                   </figure>

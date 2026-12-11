@@ -265,7 +265,7 @@
   margin-top: 1.4rem;
 }
 
-.polaroid {
+.snap {
   margin: 0;
   padding: 12px 12px 0;
   background: #fbf8f1;
@@ -274,7 +274,7 @@
   transition: transform 0.35s var(--ease-pop), z-index 0s;
 }
 
-.polaroid img {
+.snap img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -282,7 +282,7 @@
   border-radius: 2px;
 }
 
-.polaroid figcaption {
+.snap figcaption {
   padding: 0.6rem 0.2rem 0.9rem;
   font-family: var(--font-hand);
   font-size: 1.35rem;
@@ -291,16 +291,16 @@
   text-align: center;
 }
 
-.polaroid.feature {
+.snap.feature {
   transform: rotate(-1.5deg);
 }
 
-.polaroid.feature img {
+.snap.feature img {
   aspect-ratio: 16 / 10;
   object-position: 70% 40%;
 }
 
-.polaroid-stack {
+.snap-stack {
   position: relative;
   height: 495px;
   max-width: 380px;
@@ -308,37 +308,37 @@
   justify-self: center;
 }
 
-.polaroid-stack .polaroid {
+.snap-stack .snap {
   position: absolute;
   width: 72%;
   padding: 9px 9px 0;
 }
 
-.polaroid-stack .polaroid img {
+.snap-stack .snap img {
   object-position: center 62%;
 }
 
-.polaroid-stack .polaroid figcaption {
+.snap-stack .snap figcaption {
   font-size: 1.15rem;
   padding: 0.45rem 0.2rem 0.7rem;
 }
 
-.polaroid-stack .polaroid:nth-child(1) {
+.snap-stack .snap:nth-child(1) {
   top: 0;
   left: 0;
   transform: rotate(-5deg);
   z-index: 1;
 }
 
-.polaroid-stack .polaroid:nth-child(2) {
+.snap-stack .snap:nth-child(2) {
   bottom: 0;
   right: 0;
   transform: rotate(4deg);
   z-index: 2;
 }
 
-.polaroid-stack .polaroid:hover,
-.polaroid-stack .polaroid:focus {
+.snap-stack .snap:hover,
+.snap-stack .snap:focus {
   z-index: 3;
   transform: rotate(0deg) scale(1.04);
 }
@@ -348,7 +348,7 @@
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .polaroid-stack {
+  .snap-stack {
     height: 420px;
     margin: 0 auto;
   }

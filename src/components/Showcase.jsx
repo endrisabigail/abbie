@@ -41,7 +41,7 @@ function Dots({ count, index, onPick, labels }) {
   );
 }
 
-export function PhoneShowcase({ front, back, tint, labels, alt }) {
+export function PhoneShowcase({ front, back, tint, labels, alt, photo }) {
   const [paused, setPaused] = useState(false);
   const [i, setI] = useCycle(front.length, 3200, paused);
   const j = back.length ? i % back.length : 0;
@@ -59,6 +59,12 @@ export function PhoneShowcase({ front, back, tint, labels, alt }) {
               <Slides items={back} index={j} alt="" />
             </div>
           </div>
+        )}
+        {photo && (
+          <figure className="sc-snap">
+            <img src={photo.src} alt={photo.caption} loading="lazy" />
+            <figcaption>{photo.caption}</figcaption>
+          </figure>
         )}
         <div className="phone front">
           <div className="phone-notch" />
