@@ -8,6 +8,7 @@ import useReveal from "../components/useReveal.js";
 import { projects } from "../data/projects.js";
 import { getPost } from "../data/posts.js";
 import NotFound from "./NotFound.jsx";
+import { asset } from "../data/site.js";
 import "./Project.css";
 
 export default function Project() {
@@ -121,6 +122,30 @@ export default function Project() {
               <Videos items={p.media.sculpts} />
             </div>
           )}
+        </section>
+      )}
+
+      {(p.showcase || p.team?.length > 0) && (
+        <section className="wrap project-team reveal">
+          <h3 className="sub pixel">Showcase &amp; team</h3>
+          <div className="team-layout">
+            {p.showcase && (
+              <figure className="polaroid feature">
+                <img src={asset(p.showcase.src)} alt={p.showcase.caption} loading="lazy" />
+                <figcaption>{p.showcase.caption}</figcaption>
+              </figure>
+            )}
+            {p.team?.length > 0 && (
+              <div className="polaroid-stack">
+                {p.team.map((t) => (
+                  <figure key={t.src} className="polaroid" tabIndex={0}>
+                    <img src={asset(t.src)} alt={t.caption} loading="lazy" />
+                    <figcaption>{t.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
       )}
 

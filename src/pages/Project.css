@@ -251,3 +251,105 @@
 .next-link:hover strong {
   color: var(--lime);
 }
+
+.project-team {
+  margin-top: 1rem;
+  margin-bottom: 3.5rem;
+}
+
+.team-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+  margin-top: 1.4rem;
+}
+
+.polaroid {
+  margin: 0;
+  padding: 12px 12px 0;
+  background: #fbf8f1;
+  border-radius: 4px;
+  box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.7);
+  transition: transform 0.35s var(--ease-pop), z-index 0s;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid figcaption {
+  padding: 0.6rem 0.2rem 0.9rem;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: #2b2b2b;
+  text-align: center;
+}
+
+.polaroid.feature {
+  transform: rotate(-1.5deg);
+}
+
+.polaroid.feature img {
+  aspect-ratio: 16 / 10;
+  object-position: 70% 40%;
+}
+
+.polaroid-stack {
+  position: relative;
+  height: 495px;
+  max-width: 380px;
+  width: 100%;
+  justify-self: center;
+}
+
+.polaroid-stack .polaroid {
+  position: absolute;
+  width: 72%;
+  padding: 9px 9px 0;
+}
+
+.polaroid-stack .polaroid img {
+  object-position: center 62%;
+}
+
+.polaroid-stack .polaroid figcaption {
+  font-size: 1.15rem;
+  padding: 0.45rem 0.2rem 0.7rem;
+}
+
+.polaroid-stack .polaroid:nth-child(1) {
+  top: 0;
+  left: 0;
+  transform: rotate(-5deg);
+  z-index: 1;
+}
+
+.polaroid-stack .polaroid:nth-child(2) {
+  bottom: 0;
+  right: 0;
+  transform: rotate(4deg);
+  z-index: 2;
+}
+
+.polaroid-stack .polaroid:hover,
+.polaroid-stack .polaroid:focus {
+  z-index: 3;
+  transform: rotate(0deg) scale(1.04);
+}
+
+@media (max-width: 860px) {
+  .team-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .polaroid-stack {
+    height: 420px;
+    margin: 0 auto;
+  }
+}

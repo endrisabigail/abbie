@@ -7,6 +7,11 @@ const thumb = (n) => asset(`img/critters/${n}.webp`);
 
 export const projects = [
   {
+    showcase: { src: "img/team/koda-poster.webp", caption: "Presenting our poster at the capstone showcase" },
+    team: [
+      { src: "img/team/koda-team.webp", caption: "Team Bedrock" },
+      { src: "img/team/koda-team-event.webp", caption: "At UNT Frisco" },
+    ],
     id: "koda",
     category: "Academic",
     number: "01",
